@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-dashboard"
+version = "1.0.0"
+description = "A Streamlit dashboard for evaluating RAG pipeline configurations across similarity metrics, chunk sizes, and embedding models."
+authors = [{ name = "semantic-search-engine", email = "semantic_search_engine@gmail.com" }]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "streamlit>=1.49.1",
+    "langchain-community>=0.3.29,<0.4.0",
+    "langchain-chroma>=0.2.6",
+    "langchain-huggingface>=0.3.1",
+    "langchain-core>=0.3.0",
+    "chromadb>=1.1.1",
+    "pypdf>=6.0.0",
+    "langchain-text-splitters>=0.3",
+    "langchain-google-genai>=2.1.12",
+    "sentence-transformers>=5.1.0",
+    "python-dotenv>=1.1.1",
+    "pandas>=2.3.3",
+    "plotly>=6.3.1",
+    "ragas>=0.2.0,<0.3.0",
+    "datasets>=2.14.0",
+    "fpdf2>=2.7.0",
+]
+
+[tool.setuptools.packages.find]
+exclude = ["legacy*", "vector_store*", "uploads*", "tests*"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+

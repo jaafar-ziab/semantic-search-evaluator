@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python
+        run: uv python install 3.14
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Check imports resolve
+        run: |
+          uv run python -c "
+          from config import BASE_DIR, GEMINI_API_KEY
+          from evaluation.constants import CRITERION_ORDER, RAGAS_CRITERION_ORDER
+          from evaluation.prompts import COMBINED_SYSTEM_PROMPT, ANSWER_ONLY_SYSTEM_PROMPT
+          from evaluation.self_scorer import parse_combined_response, aggregate_scores
+          from utils.naming import sanitize_name, collection_name_for, overlap_for_chunk_size
+          from utils.history import save_run, load_run_history
+          print('All imports OK')
+          "
+
+      - name: Validate eval_questions.json
+        run: |
+          uv run python -c "
+          import json
+          from pathlib import Path
+          data = json.loads(Path('eval_questions.json').read_text())
+          assert 'questions' in data, 'Missing questions key'
+          for q in data['questions']:
+              assert 'question' in q and 'answer' in q, f'Malformed question: {q}'
+          print(f'eval_questions.json OK — {len(data[\"questions\"])} questions')
+          "

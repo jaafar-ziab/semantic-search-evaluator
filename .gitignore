@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+*.egg-info/
+dist/
+build/
+uploads/
+vector_store/
+results/*.csv
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.claude/
