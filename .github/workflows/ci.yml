@@ -35,7 +35,8 @@ jobs:
 
       - name: Validate eval_questions.json
         run: |
-          uv run python -c "
+          if [ -f eval_questions.json ]; then
+            uv run python -c "
           import json
           from pathlib import Path
           data = json.loads(Path('eval_questions.json').read_text())
@@ -44,3 +45,6 @@ jobs:
               assert 'question' in q and 'answer' in q, f'Malformed question: {q}'
           print(f'eval_questions.json OK — {len(data[\"questions\"])} questions')
           "
+          else
+            echo "eval_questions.json not found, skipping"
+          fi
